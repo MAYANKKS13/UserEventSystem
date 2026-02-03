@@ -10,8 +10,20 @@ public class UserCache {
 
         jedis.hset(key, "name", user.getName());
         jedis.hset(key, "email", user.getEmail());
-
         jedis.close();
+    }
 
+    public User getUserFromCache(String email) {
+        Jedis jedis = new Jedis("localhost", 6379);
+        String key = "user:" + email;
+        if(!jedis.exists(key)) {
+            jedis.close();
+            return null;
+        }
+
+        String name = jedis.hget(key, "name");
+        String mail = jedis.hget(key, "email");
+        jedis.close();
+        return new User(name, mail);
     }
 }
