@@ -1,11 +1,16 @@
 package org.example.database;
 
 import org.example.model.User;
+import org.springframework.stereotype.Repository;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
+@Repository
 public class UserDatabase {
 
     DbConfig dbConfig = new DbConfig();
@@ -35,5 +40,20 @@ public class UserDatabase {
         }
         connection.close();
         return null;
+    }
+
+    public List<User> getAllUsers() throws Exception {
+        Connection connection = DriverManager.getConnection(dbConfig.getURL(), dbConfig.getUSER(), dbConfig.getPASSWORD());
+        String query = "SELECT name, email FROM users";
+
+        PreparedStatement preparedStatement = connection.prepareStatement(query);
+        ResultSet resultSet = preparedStatement.executeQuery();
+        List<User> userList = new ArrayList<>();
+        while (resultSet.next()) {
+            User user = new User(resultSet.getString("name"), resultSet.getString("email"));
+            userList.add(user);
+        }
+        connection.close();
+        return userList;
     }
 }

@@ -3,10 +3,13 @@ package org.example.messaging;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.serialization.StringDeserializer;
+import org.springframework.stereotype.Component;
+
 import java.time.Duration;
 import java.util.Collections;
 import java.util.Properties;
 
+@Component
 public class MessageConsumer {
     public void consumeMessage() {
         Properties props = new Properties();

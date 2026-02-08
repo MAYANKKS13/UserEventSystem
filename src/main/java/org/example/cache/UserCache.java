@@ -1,8 +1,10 @@
 package org.example.cache;
 
 import org.example.model.User;
+import org.springframework.stereotype.Component;
 import redis.clients.jedis.Jedis;
 
+@Component
 public class UserCache {
     public void cacheUser(User user) {
         Jedis jedis = new Jedis("localhost", 6379);
