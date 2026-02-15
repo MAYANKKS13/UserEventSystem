@@ -30,5 +30,20 @@ public class UserController {
         return userService.getUser(email);
     }
 
+    @DeleteMapping("/deleteUserByEmail/{email}")
+    public String deleteUser(@PathVariable String email) throws Exception {
+        try {
+            boolean isDeleted = userService.deleteUser(email);
+            if (!isDeleted) {
+                return "User not found with email: " + email;
+            }
+            return "User " + email + " deleted successfully";
+        }
+        catch (Exception e){
+            return "An error occurred while trying to delete user with email: " + email;
+        }
+    }
+
+
 
 }

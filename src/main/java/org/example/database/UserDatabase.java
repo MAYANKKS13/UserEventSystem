@@ -26,7 +26,7 @@ public class UserDatabase {
         connection.close();
     }
 
-    public User getUserByDb(String email) throws Exception {
+    public User getUserFromDb(String email) throws Exception {
         Connection connection = DriverManager.getConnection(dbConfig.getURL(), dbConfig.getUSER(), dbConfig.getPASSWORD());
         String query = "SELECT name, email FROM users WHERE email = ?";
 
@@ -55,5 +55,16 @@ public class UserDatabase {
         }
         connection.close();
         return userList;
+    }
+
+    public int deleteUserFromDB(String email) throws Exception {
+        Connection connection = DriverManager.getConnection(dbConfig.getURL(), dbConfig.getUSER(), dbConfig.getPASSWORD());
+        String query = "DELETE FROM users WHERE email = ?";
+
+        PreparedStatement preparedStatement = connection.prepareStatement(query);
+        preparedStatement.setString(1, email);
+        int rowsDeleted = preparedStatement.executeUpdate();
+        connection.close();
+        return rowsDeleted;
     }
 }

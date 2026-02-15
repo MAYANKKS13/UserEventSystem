@@ -22,10 +22,16 @@ public class UserCache {
             jedis.close();
             return null;
         }
-
         String name = jedis.hget(key, "name");
         String mail = jedis.hget(key, "email");
         jedis.close();
         return new User(name, mail);
+    }
+
+    public void deleteUserFromCache(String email) {
+        Jedis jedis = new Jedis("localhost", 6379);
+        String key = "user:" + email;
+        jedis.del(key);
+        jedis.close();
     }
 }

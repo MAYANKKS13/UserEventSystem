@@ -32,7 +32,7 @@ public class UserService {
             System.out.println("User already exists with this email.");
             return;
         }
-        User dbUser = userDb.getUserByDb(user.getEmail());
+        User dbUser = userDb.getUserFromDb(user.getEmail());
         if (dbUser != null) {
             System.out.println("----------Registration Cancelled.-----------");
             System.out.println("User already exists with this email.");
@@ -55,7 +55,7 @@ public class UserService {
             System.out.println("Time taken from Redis: " + (endTime - startTime) + " nanoseconds");
             return cachedUser;
         }
-        User dbUser = userDb.getUserByDb(email);
+        User dbUser = userDb.getUserFromDb(email);
         if (dbUser != null) {
             System.out.println("User found this with email.");
             long endTime = System.nanoTime();
@@ -67,5 +67,15 @@ public class UserService {
 
     public List<User> getAllUsers() throws Exception {
         return userDb.getAllUsers();
+    }
+
+    public boolean deleteUser(String email) throws Exception {
+        int rowsDeleted = userDb.deleteUserFromDB(email);
+        if (rowsDeleted > 0) {
+            userCache.deleteUserFromCache(email);
+            userMessage.sendMessage("Message from KAFKA, User deleted with email: " + email);
+            return true;
+        }
+        return false;
     }
 }
