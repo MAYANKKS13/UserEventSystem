@@ -1,5 +1,6 @@
 package org.example.messaging;
 
+import jakarta.annotation.PreDestroy;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.springframework.stereotype.Component;
@@ -25,4 +26,9 @@ public class MessageProducer {
         producer.send(new ProducerRecord<>(topic, message));
     }
 
+    @PreDestroy
+    public void closeProducer() {
+        producer.close();
+        System.out.println("Kafka Producer closed");
+    }
 }
